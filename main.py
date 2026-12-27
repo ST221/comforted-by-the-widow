@@ -1,6 +1,6 @@
-"""Sorry I'm Late: a laugh in the wrong place, and the kindness it cost.
+"""Sorry I'm Late: an honest question, left alone until it might go away.
 
-The text arrived at a funeral. The cover story worked, which is the problem.
+The delay was the plan. The new boyfriend outlasted it.
 """
 
 import os
@@ -9,12 +9,18 @@ import sys
 from pathlib import Path
 
 LIMIT = 160
-APOLOGY = "Sorry for the late reply, "
-BEATS = ("laughed at your text", "funeral", "sobbing", "the widow", "since Tuesday")
+APOLOGY = "Sorry for the late reply. "
+BEATS = (
+    "You asked what I honestly think",
+    " of your new boyfriend,",
+    " so I waited three weeks",
+    " to see if I'd",
+    " still need to answer",
+)
 
 LINE = (
-    "Sorry for the late reply, I laughed at your text during a funeral, passed it off as "
-    "sobbing, and the widow has been comforting me since Tuesday."
+    "Sorry for the late reply. You asked what I honestly think of your new boyfriend, "
+    "so I waited three weeks to see if I'd still need to answer."
 )
 
 
@@ -34,10 +40,12 @@ def problems(line):
     spots = [line.find(beat) for beat in BEATS]
     if -1 in spots or spots != sorted(spots):
         yield "the beats are missing or out of order"
-    if any(line.count(beat) > 1 for beat in BEATS):
-        yield "each beat happens once"
+    if len(line) != len(APOLOGY) + sum(map(len, BEATS)) + 1:
+        yield "the beats must meet, with nothing squeezed in between"
     if not line.endswith(f"{BEATS[-1]}."):
-        yield "nothing may follow the widow's patience"
+        yield "it ends on the answer that is still owed"
+    if line.count(".") != 2:
+        yield "two sentences: the apology, then the reason"
 
 
 def main():
