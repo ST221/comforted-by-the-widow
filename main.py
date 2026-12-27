@@ -27,9 +27,15 @@ def problems(line):
         yield "single spaces only, all on one line"
     if re.search(r"@|\w+://|www\.", line):
         yield "no links and no handles"
+    if not line.isascii():
+        yield "typed on a phone keyboard: plain characters only"
+    if re.search(r"\b(\w+)\W+\1\b", line, re.IGNORECASE):
+        yield "a word is stuttered"
     spots = [line.find(beat) for beat in BEATS]
     if -1 in spots or spots != sorted(spots):
         yield "the beats are missing or out of order"
+    if any(line.count(beat) > 1 for beat in BEATS):
+        yield "each beat happens once"
     if not line.endswith(f"{BEATS[-1]}."):
         yield "nothing may follow the widow's patience"
 
